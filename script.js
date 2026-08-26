@@ -107,6 +107,7 @@ async function refreshAccount() {
 function setConnectionState(state, text) {
     elements.connectionStatus.className = "connection-status " + state;
     elements.connectionStatus.textContent = text;
+    elements.connectionStatus.hidden = state !== "error";
 }
 
 function capitalize(value) {
