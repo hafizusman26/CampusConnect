@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: campusconnect
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: CAMPUSCONNECT_DATABASE
+        value: /var/data/campusconnect.sqlite3
+      - key: CAMPUSCONNECT_UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: CAMPUSCONNECT_SECRET_KEY
+        generateValue: true
+      - key: CAMPUSCONNECT_ADMIN_EMAIL
+        sync: false
+    disk:
+      name: campusconnect-data
+      mountPath: /var/data
+      sizeGB: 1

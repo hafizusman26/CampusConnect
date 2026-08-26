@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusConnect helps students report, search and match lost and found items on campus.">
+
+    <title>CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="#home">CampusConnect</a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#match-suggestions">Matches</a>
+                <a href="#recent-items">Browse Items</a>
+                <a class="dashboard-link" href="/dashboard">Dashboard</a>
+            </div>
+            <button class="account-button" id="accountButton" type="button">Sign in</button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+<p class="connection-status loading" id="connectionStatus" role="status" aria-live="polite">
+    Connecting to CampusConnect database…
+</p>
+
+<section class="hero" id="home">
+
+<div class="hero-copy">
+    <span class="eyebrow">Smart Lost &amp; Found for Your Campus</span>
+    <h1>Find what’s lost.<br><span>Return what’s found.</span></h1>
+    <p>
+        Your university’s central place to report, search and match lost belongings—quickly, securely and for free.
+    </p>
+
+    <div class="buttons">
+        <button class="lost" id="lostBtn">Report Lost Item</button>
+        <button class="found" id="foundBtn">Report Found Item</button>
+    </div>
+
+    <ul class="trust-list" aria-label="Platform benefits">
+        <li>Free for students</li>
+        <li>Secure records</li>
+        <li>Smart matching</li>
+    </ul>
+</div>
+
+<aside class="hero-panel" aria-label="CampusConnect activity preview">
+    <span class="live-pill">Live campus activity</span>
+    <div class="activity-item">
+        <span class="activity-icon lost-icon">!</span>
+        <div><strong>Black wallet reported lost</strong><small>Main Library · just now</small></div>
+    </div>
+    <div class="activity-item">
+        <span class="activity-icon found-icon">✓</span>
+        <div><strong>Keys reported found</strong><small>Student Center · 8 min ago</small></div>
+    </div>
+    <div class="activity-match">
+        <strong>Smart match detected</strong>
+        <span>92% confidence</span>
+    </div>
+</aside>
+
+</section>
+
+<section class="stats" id="statistics">
+
+<div class="card">
+
+<h3 id="lostCount">0</h3>
+
+<p>Lost Items</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="foundCount">0</h3>
+
+<p>Found Items</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="matchCount">0</h3>
+
+<p>Successful Matches</p>
+
+</div>
+
+</section>
+<form class="report-form" id="lostForm" aria-labelledby="lostFormTitle">
+
+    <h2 id="lostFormTitle">Report a Lost Item</h2>
+
+    <label for="itemName">Item Name</label>
+    <input type="text" id="itemName" name="itemName" placeholder="e.g. Black Wallet" minlength="2" maxlength="80" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+        <option value="">Select Category</option>
+        <option value="Wallet">Wallet</option>
+        <option value="Keys">Keys</option>
+        <option value="Phone">Phone</option>
+        <option value="Student Card">Student Card</option>
+        <option value="Earbuds">Earbuds</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label for="location">Lost Location</label>
+    <input type="text" id="location" name="location" placeholder="e.g. University Library" minlength="2" maxlength="100" required>
+
+    <label for="lostDate">Date Lost</label>
+    <input type="date" id="lostDate" name="lostDate" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Describe the item (at least 10 characters)" minlength="10" maxlength="500" required></textarea>
+
+    <label for="lostImage">Photo (optional)</label>
+    <input type="file" id="lostImage" name="image" accept="image/png,image/jpeg,image/webp">
+    <label class="privacy-option"><input type="checkbox" id="lostPrivate"> Keep this report private</label>
+
+    <button type="submit" class="submit-btn" id="submitLost">
+        Submit Report
+    </button>
+    <button type="button" class="cancel-edit" id="cancelLostEdit" hidden>
+        Cancel Edit
+    </button>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+</form>
+<form class="report-form" id="foundForm" aria-labelledby="foundFormTitle">
+
+    <h2 id="foundFormTitle">Report a Found Item</h2>
+
+    <label for="foundItemName">Item Name</label>
+    <input type="text" id="foundItemName" name="foundItemName" placeholder="e.g. Silver Keys" minlength="2" maxlength="80" required>
+
+    <label for="foundCategory">Category</label>
+    <select id="foundCategory" name="foundCategory" required>
+    <option value="">Select Category</option>
+    <option value="Wallet">Wallet</option>
+    <option value="Keys">Keys</option>
+    <option value="Phone">Phone</option>
+    <option value="Student Card">Student Card</option>
+    <option value="Earbuds">Earbuds</option>
+    <option value="Other">Other</option>
+</select>
+
+    <label for="foundLocation">Found Location</label>
+    <input type="text" id="foundLocation" name="foundLocation" placeholder="e.g. University Cafeteria" minlength="2" maxlength="100" required>
+
+    <label for="foundDate">Date Found</label>
+    <input type="date" id="foundDate" name="foundDate" required>
+
+    <label for="foundDescription">Description</label>
+    <textarea id="foundDescription" name="foundDescription" placeholder="Describe the item (at least 10 characters)" minlength="10" maxlength="500" required></textarea>
+
+    <label for="foundImage">Photo (optional)</label>
+    <input type="file" id="foundImage" name="image" accept="image/png,image/jpeg,image/webp">
+    <label class="privacy-option"><input type="checkbox" id="foundPrivate"> Keep this report private</label>
+
+    <button type="submit" class="submit-btn found-submit" id="submitFound">
+        Submit Found Report
+    </button>
+    <button type="button" class="cancel-edit" id="cancelFoundEdit" hidden>
+        Cancel Edit
+    </button>
+
+    <p id="foundMessage" role="status" aria-live="polite"></p>
+
+</form>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+    <button type="button" class="dialog-close" id="closeAuth" aria-label="Close">&times;</button>
+    <div id="signedOutPanel">
+        <span class="eyebrow">Student account</span>
+        <h2 id="authTitle">Welcome to CampusConnect</h2>
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="active" id="loginTab">Sign in</button>
+            <button type="button" id="registerTab">Create account</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+            <label>Email<input type="email" id="loginEmail" required autocomplete="email"></label>
+            <label>Password<input type="password" id="loginPassword" required autocomplete="current-password"></label>
+            <button type="submit" class="submit-btn">Sign in</button>
+        </form>
+        <form id="registerForm" class="auth-form" hidden>
+            <label>Name<input type="text" id="registerName" minlength="2" maxlength="80" required autocomplete="name"></label>
+            <label>Email<input type="email" id="registerEmail" required autocomplete="email"></label>
+            <label>Password<input type="password" id="registerPassword" minlength="8" required autocomplete="new-password"></label>
+            <button type="submit" class="submit-btn">Create account</button>
+        </form>
+        <p id="authMessage" role="status"></p>
+    </div>
+    <div id="signedInPanel" hidden>
+        <span class="eyebrow">Signed in</span><h2 id="accountName"></h2><p id="accountEmail"></p>
+        <a href="/dashboard" class="submit-btn auth-link">Open my dashboard</a>
+        <a href="/admin" class="submit-btn auth-link" id="adminLink" hidden>Open admin dashboard</a>
+        <button type="button" class="logout-button" id="logoutButton">Sign out</button>
+    </div>
+</dialog>
+
+<section class="match-suggestions" id="match-suggestions">
+    <h2>Match Suggestions</h2>
+    <p class="section-intro">
+        Suggestions are based on category, item name, location and date.
+    </p>
+
+    <div class="matches-container" id="matchesContainer">
+        <p class="empty-message" id="emptyMatchesMessage" role="status" aria-live="polite">
+            No possible matches found yet.
+        </p>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="section-heading">
+        <span class="eyebrow">Platform Features</span>
+        <h2>Everything you need to find what’s lost</h2>
+        <p>Simple tools built for fast, trustworthy recovery across campus.</p>
+    </div>
+
+    <div class="feature-grid">
+        <article><span>01</span><h3>Lost reports</h3><p>Create a detailed report with the last known place and date.</p></article>
+        <article><span>02</span><h3>Found reports</h3><p>Help another student by recording what you found and where.</p></article>
+        <article><span>03</span><h3>Smart search</h3><p>Search names, descriptions and locations in real time.</p></article>
+        <article><span>04</span><h3>Useful filters</h3><p>Narrow reports by category, type and recovery status.</p></article>
+        <article><span>05</span><h3>Match suggestions</h3><p>Compare category, name, place and date with a clear score.</p></article>
+        <article><span>06</span><h3>Return workflow</h3><p>Confirm matches and mark belongings returned to their owner.</p></article>
+    </div>
+</section>
+
+<section class="process-section" id="how-it-works">
+    <div class="section-heading">
+        <span class="eyebrow">Simple Process</span>
+        <h2>How CampusConnect works</h2>
+        <p>Four clear steps from missing to reunited.</p>
+    </div>
+
+    <div class="process-grid">
+        <article><span>1</span><h3>Report item</h3><p>Add the item, category, date and location.</p></article>
+        <article><span>2</span><h3>Browse reports</h3><p>Search open lost and found listings.</p></article>
+        <article><span>3</span><h3>Review matches</h3><p>Use explainable match scores to compare records.</p></article>
+        <article><span>4</span><h3>Confirm return</h3><p>Match the reports and close the recovery loop.</p></article>
+    </div>
+</section>
+
+<section class="recent-items" id="recent-items">
+
+    <h2>Recent Reports</h2>
+
+    <div class="report-filters" aria-label="Report filters">
+        <div class="filter-field search-field">
+            <label for="reportSearch">Search reports</label>
+            <input type="search" id="reportSearch" placeholder="Search name, location or description">
+        </div>
+
+        <div class="filter-field">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+                <option value="all">All categories</option>
+                <option value="Wallet">Wallet</option>
+                <option value="Keys">Keys</option>
+                <option value="Phone">Phone</option>
+                <option value="Student Card">Student Card</option>
+                <option value="Earbuds">Earbuds</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="typeFilter">Report type</label>
+            <select id="typeFilter">
+                <option value="all">Lost and found</option>
+                <option value="lost">Lost only</option>
+                <option value="found">Found only</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="matched">Matched</option>
+                <option value="returned">Returned</option>
+            </select>
+        </div>
+
+        <button type="button" class="clear-filters" id="clearFilters">
+            Clear filters
+        </button>
+    </div>
+
+    <div class="items-container" id="recentItemsContainer">
+
+        <p class="empty-message" id="emptyReportsMessage" role="status" aria-live="polite">
+            No items reported yet.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="faq-section" id="faq">
+    <div class="section-heading">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+        <details open><summary>How do I report a lost item?</summary><p>Select “Report Lost Item,” complete every required field, and submit the form. Your report appears immediately.</p></details>
+        <details><summary>How does smart matching work?</summary><p>CampusConnect compares category, item name, location and date, then shows every suggestion that reaches 50%.</p></details>
+        <details><summary>Where are reports stored?</summary><p>Reports are validated by Flask and stored in the project’s SQLite database.</p></details>
+        <details><summary>Can I update a report?</summary><p>Yes. Use Edit on any card, or Delete if the report is no longer needed.</p></details>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div><strong>CampusConnect</strong><p>Helping campus communities recover what matters.</p></div>
+    <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#features">Features</a><a href="#recent-items">Browse</a><a href="#faq">FAQ</a></nav>
+    <p>Built with HTML, CSS, JavaScript, Flask and SQLite.</p>
+</footer>
+
+<button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open CampusConnect assistant" aria-expanded="false">
+    <span aria-hidden="true">✦</span>
+    <span>Ask CampusConnect</span>
+</button>
+
+<section class="chat-widget" id="chatWidget" aria-labelledby="chatTitle" hidden>
+    <header class="chat-header">
+        <div class="chat-avatar" aria-hidden="true">C</div>
+        <div>
+            <h2 id="chatTitle">CampusConnect Assistant</h2>
+            <p><span></span> Ready to help</p>
+        </div>
+        <button type="button" id="closeChat" aria-label="Close assistant">×</button>
+    </header>
+
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+        <div class="chat-message assistant-message">
+            Hi! I can help you report, search, match, edit or return an item. What do you need?
+        </div>
+    </div>
+
+    <div class="chat-suggestions" aria-label="Suggested questions">
+        <button type="button" data-chat-question="How do I report a lost item?">Report a lost item</button>
+        <button type="button" data-chat-question="How does smart matching work?">How matching works</button>
+        <button type="button" data-chat-question="How many reports are there?">Current statistics</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+        <label class="sr-only" for="chatInput">Message CampusConnect Assistant</label>
+        <input id="chatInput" type="text" maxlength="500" placeholder="Ask a question…" autocomplete="off" required>
+        <button type="submit" aria-label="Send message">➜</button>
+    </form>
+    <p class="chat-note" id="chatMode">CampusConnect help assistant</p>
+</section>
+
+<dialog class="delete-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+    <div class="dialog-icon" aria-hidden="true">!</div>
+    <h2 id="deleteDialogTitle">Delete this report?</h2>
+    <p id="deleteDialogMessage">
+        This action cannot be undone.
+    </p>
+
+    <div class="dialog-actions">
+        <button type="button" class="dialog-cancel" id="cancelDelete">
+            Cancel
+        </button>
+        <button type="button" class="dialog-delete" id="confirmDelete">
+            Delete Report
+        </button>
+    </div>
+</dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>

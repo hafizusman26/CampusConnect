@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusConnect student dashboard for lost and found reports.">
+    <title>Dashboard · CampusConnect</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <a class="skip-link" href="#dashboardMain">Skip to dashboard</a>
+
+    <aside class="sidebar" id="sidebar">
+        <a class="dashboard-brand" href="/"> <span>C</span> CampusConnect</a>
+        <p class="sidebar-label">Student workspace</p>
+
+        <nav aria-label="Dashboard navigation">
+            <a class="active" href="#overview"><span>⌂</span> Overview</a>
+            <a href="#reports"><span>▤</span> Reports</a>
+            <a href="#matches"><span>✦</span> Matches <b id="navMatchCount">0</b></a>
+            <a href="#activity"><span>◷</span> Activity</a>
+        </nav>
+
+        <div class="sidebar-actions">
+            <a class="lost-action" href="/#home">+ Report lost item</a>
+            <a class="found-action" href="/#home">+ Report found item</a>
+        </div>
+
+        <div class="sidebar-help">
+            <strong>Need help?</strong>
+            <p>Use the assistant on the main CampusConnect page.</p>
+            <a href="/">Open assistant</a>
+        </div>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <div>
+                <p>Welcome back</p>
+                <h1>Campus overview</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="database-state" id="databaseState">Connecting…</span>
+                <a href="/" aria-label="Return to CampusConnect home">Home</a>
+            </div>
+        </header>
+
+        <main id="dashboardMain">
+            <section class="dashboard-hero" id="overview">
+                <div>
+                    <span class="eyebrow">Your lost &amp; found command center</span>
+                    <h2>Track every report.<br>Recover items faster.</h2>
+                    <p>Monitor campus activity, review smart matches and manage recovery progress from one place.</p>
+                    <div class="hero-actions">
+                        <a class="primary" href="/#home">Create a report</a>
+                        <a href="#reports">Browse reports</a>
+                    </div>
+                </div>
+                <div class="recovery-ring" aria-label="Recovery progress">
+                    <div><strong id="recoveryRate">0%</strong><span>recovery rate</span></div>
+                </div>
+            </section>
+
+            <section class="metric-grid" aria-label="Report statistics">
+                <article class="metric lost-metric"><span>Lost</span><strong id="dashboardLost">0</strong><small>total reports</small></article>
+                <article class="metric found-metric"><span>Found</span><strong id="dashboardFound">0</strong><small>total reports</small></article>
+                <article class="metric match-metric"><span>Matched</span><strong id="dashboardMatched">0</strong><small>active pairs</small></article>
+                <article class="metric return-metric"><span>Returned</span><strong id="dashboardReturned">0</strong><small>successful recoveries</small></article>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="panel reports-panel" id="reports">
+                    <div class="panel-heading">
+                        <div><span class="panel-kicker">Reports</span><h2>Recent campus activity</h2></div>
+                        <a href="/#recent-items">Manage all</a>
+                    </div>
+
+                    <div class="dashboard-filters">
+                        <label><span class="sr-only">Search reports</span><input type="search" id="dashboardSearch" placeholder="Search reports…"></label>
+                        <label><span class="sr-only">Filter by report type</span><select id="dashboardType"><option value="all">All types</option><option value="lost">Lost</option><option value="found">Found</option></select></label>
+                        <label><span class="sr-only">Filter by status</span><select id="dashboardStatus"><option value="all">All statuses</option><option value="open">Open</option><option value="matched">Matched</option><option value="returned">Returned</option></select></label>
+                    </div>
+
+                    <div class="report-list" id="dashboardReports">
+                        <p class="empty-state" id="dashboardEmpty">No reports yet.</p>
+                    </div>
+                </section>
+
+                <aside class="panel insights-panel" id="matches">
+                    <div class="panel-heading"><div><span class="panel-kicker">Smart matching</span><h2>Match alerts</h2></div></div>
+                    <div class="match-list" id="dashboardMatches"><p class="empty-state" id="dashboardNoMatches">No new match suggestions.</p></div>
+                    <a class="panel-cta" href="/#match-suggestions">Review matches</a>
+                </aside>
+            </div>
+
+            <section class="panel activity-panel" id="activity">
+                <div class="panel-heading"><div><span class="panel-kicker">Status</span><h2>Recovery pipeline</h2></div></div>
+                <div class="pipeline">
+                    <article><span>1</span><div><strong>Open reports</strong><small id="pipelineOpen">0 waiting for a match</small></div></article>
+                    <i></i>
+                    <article><span>2</span><div><strong>Confirmed matches</strong><small id="pipelineMatched">0 being verified</small></div></article>
+                    <i></i>
+                    <article><span>3</span><div><strong>Returned items</strong><small id="pipelineReturned">0 successfully returned</small></div></article>
+                </div>
+                <div class="panel-heading"><div><span class="panel-kicker">Inbox</span><h2>Notifications</h2></div></div>
+                <div id="notifications"><p class="empty-state">No notifications yet.</p></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
